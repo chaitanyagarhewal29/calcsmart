@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your exact age in years, months, and days with CalcSmart's free Age Calculator. Find your age instantly and accurately.">
+  <meta name="robots" content="index, follow">
+  <title>Free Age Calculator - Calculate Your Exact Age | CalcSmart</title>
+  <link rel="canonical" href="https://chaitanyagarhewal29.github.io/calcsmart/age-calculator.html">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#101827,#202d48);
+      color: white; min-height: 100vh;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: #1e293b; padding: 28px;
+      border-radius: 18px; box-shadow: 0 10px 35px #0005;
+    }
+    h1 { text-align: center; color: #60a5fa; }
+    p { line-height: 1.7; color: #d1d5db; }
+    label { display: block; margin: 20px 0 8px; }
+    input, button {
+      width: 100%; padding: 14px; border-radius: 9px;
+      border: none; font-size: 16px;
+    }
+    input { background: #f8fafc; color: #111827; }
+    button {
+      margin-top: 20px; background: #2563eb;
+      color: white; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .result {
+      display: none; margin-top: 22px; padding: 20px;
+      background: #0f172a; border-radius: 12px;
+      text-align: center;
+    }
+    .result h2 { color: #60a5fa; }
+    .age { font-size: 23px; font-weight: bold; }
+    .info {
+      background: #26364f; padding: 15px;
+      border-radius: 10px; margin-top: 20px;
+    }
+    a { color: #60a5fa; }
+    footer { text-align: center; margin-top: 30px; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎂 Age Calculator</h1>
+    <p style="text-align:center">
+      Calculate your exact age in years, months and days for free.
+      Enter your date of birth below.
+    </p>
+
+    <label for="dob">Select Your Date of Birth</label>
+    <input type="date" id="dob">
+
+    <button onclick="calculateAge()">Calculate My Age</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <h2>Your Exact Age</h2>
+      <div class="age" id="age"></div>
+      <p id="details"></p>
+    </div>
+
+    <div class="info">
+      <h2>How does the Age Calculator work?</h2>
+      <p>
+        This calculator compares your date of birth with today's date
+        and calculates your completed years, months and days.
+      </p>
+
+      <h2>How to calculate age?</h2>
+      <p>
+        1. Select your birth date.<br>
+        2. Click Calculate My Age.<br>
+        3. Your age will appear instantly in years, months and days.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <p><b>Is this Age Calculator free?</b><br>
+      Yes, CalcSmart's Age Calculator is completely free.</p>
+
+      <p><b>Can I calculate my age in days?</b><br>
+      Yes, the result also displays your total age in days.</p>
+
+      <p><b>Is my date of birth stored?</b><br>
+      No, this calculator performs the calculation in your browser.</p>
+    </div>
+
+    <p style="text-align:center">
+      <a href="index.html">← Back to CalcSmart Home</a>
+    </p>
+
+    <footer>© 2026 CalcSmart | Free Online Calculators</footer>
+  </div>
+
+  <script>
+    const today = new Date();
+    const localToday = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("dob").max = localToday;
+
+    function calculateAge() {
+      const value = document.getElementById("dob").value;
+      if (!value) {
+        alert("Please select your date of birth.");
+        return;
+      }
+
+      const [year, month, day] = value.split("-").map(Number);
+      const birth = new Date(year, month - 1, day);
+      const now = new Date();
+      const current = new Date(
+        now.getFullYear(), now.getMonth(), now.getDate()
+      );
+
+      if (birth > current) {
+        alert("Date of birth cannot be in the future.");
+        return;
+      }
+
+      let years = current.getFullYear() - year;
+      let months = current.getMonth() - (month - 1);
+      let days = current.getDate() - day;
+
+      if (days < 0) {
+        months--;
+        const previousMonthDays = new Date(
+          current.getFullYear(), current.getMonth(), 0
+        ).getDate();
+        days += previousMonthDays;
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      const totalDays = Math.floor(
+        (current - birth) / 86400000
+      );
+
+      document.getElementById("age").textContent =
+        years + " Years, " + months + " Months, " + days + " Days";
+
+      document.getElementById("details").textContent =
+        "You have lived approximately " + totalDays.toLocaleString() + " days.";
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
